@@ -1,0 +1,13 @@
+{
+  "description": "Step1 顔探し：髪型・服・背景を固定し、顔立ちだけを変えて候補を大量に出す",
+  "settings": { "width": 832, "height": 1216, "steps": 30, "cfg": 5.0, "sampler": "dpmpp_2m", "scheduler": "karras", "lora": null },
+  "base": "photo, upper body portrait of a 26 year old japanese woman, mature face, adult, long milk tea beige hair, see-through bangs, mole under mouth, small silver stud earring, subtle makeup, coral lips, wearing a cream knit sweater, cafe background, soft window light, 85mm lens, shallow depth of field, natural skin texture, high quality",
+  "negative": "child, teen, underage, young-looking, loli, school uniform, cartoon, anime, illustration, 3d render, doll, plastic skin, overexposed, deformed, bad anatomy, extra fingers, missing fingers, blurry, watermark, text, logo, celebrity",
+  "jobs": [
+    { "name": "face_a_almond", "prompt": "{base}, almond-shaped eyes, double eyelids, dark brown eyes, slim nose, oval face", "count": 40 },
+    { "name": "face_b_soft",   "prompt": "{base}, gentle droopy eyes, dark brown eyes, small nose, soft round jawline", "count": 40 },
+    { "name": "face_c_cool",   "prompt": "{base}, sharp eyes, slightly upturned eyes, high nose bridge, defined cheekbones", "count": 40 },
+    { "name": "face_d_elegant","prompt": "{base}, calm elegant expression, long eyelashes, thin eyebrows, heart-shaped face", "count": 40 },
+    { "name": "face_e_smile",  "prompt": "{base}, warm closed-mouth smile, almond-shaped eyes, light freckles, oval face", "count": 40 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Vol.1 Bunny Night：LoRA学習後に使用（トリガーワード shrsluka）。シーン順に生成する",
+  "settings": { "width": 832, "height": 1216, "steps": 32, "cfg": 5.0, "sampler": "dpmpp_2m", "scheduler": "karras", "lora": { "name": "shrsluka_v1.safetensors", "strength": 0.8 } },
+  "base": "photo, shrsluka, 26 year old japanese woman, mature face, adult, long milk tea beige hair, see-through bangs, mole under mouth, small silver stud earring, natural skin texture, high quality, 50mm lens",
+  "negative": "child, teen, underage, young-looking, loli, school uniform, cartoon, anime, illustration, 3d render, doll, plastic skin, deformed, bad anatomy, extra fingers, missing fingers, blurry, watermark, text, logo, celebrity, nsfw",
+  "jobs": [
+    { "name": "s1_arrival",  "prompt": "{base}, wearing a beige trench coat and casual dress, entering a luxury hotel room, carrying a small suitcase, evening, warm lighting, full body", "count": 30 },
+    { "name": "s2_mirror",   "prompt": "{base}, casual dress, standing in front of a large mirror, holding black bunny ears headband, curious smile, hotel room, warm lamp light, upper body", "count": 30 },
+    { "name": "s3_reveal",   "prompt": "{base}, black bunny girl costume, black bunny ears headband, white collar and cuffs, black pantyhose, confident pose, hotel room, full body", "count": 40 },
+    { "name": "s3_faces",    "prompt": "{base}, black bunny girl costume, black bunny ears headband, white collar, close-up portrait, playful wink", "count": 30 },
+    { "name": "s4_sofa",     "prompt": "{base}, black bunny girl costume, black bunny ears headband, sitting on a velvet sofa, legs crossed, looking at viewer, soft smile, hotel suite, cinematic lighting", "count": 40 },
+    { "name": "s5_window",   "prompt": "{base}, black bunny girl costume, black bunny ears headband, standing by a window, city night view in background, looking back over shoulder, moody lighting", "count": 30 }
+  ]
+}

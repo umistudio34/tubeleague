@@ -348,8 +348,10 @@ JOB = Job()
 def find_python():
     """学習環境（venv）を作るための Python 3.10〜3.12 を探す"""
     cands = [["py", "-3.10"], ["py", "-3.11"], ["py", "-3.12"], ["python"], ["python3"]]
+    local = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Python"
+    cands += [[str(local / v / "python.exe")] for v in ("Python310", "Python311", "Python312")]
     for c in cands:
-        if not shutil.which(c[0]):
+        if not shutil.which(c[0]) and not Path(c[0]).is_file():
             continue
         try:
             v = subprocess.run(c + ["-c", "import sys;print(sys.version_info[:2])"],

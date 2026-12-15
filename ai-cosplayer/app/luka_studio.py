@@ -7,6 +7,7 @@ ComfyUI 付属の Python で動く（追加のインストールは不要）。�
 - LM Studio がモデルを読み込んでいたら知らせる（GPU の取り合いで遅くなるため）
 通信はこのパソコンの中（127.0.0.1）だけ。ComfyUI まわりの共有メモは D:\\ComfyUI\\SHARED_NOTES.md
 """
+import base64
 import json
 import logging
 import os
@@ -875,11 +876,41 @@ def open_window():
     webbrowser.open(url)
 
 
+def make_desktop_shortcut():
+    """最初に起動したときだけ、デスクトップに「ルカスタジオ」のショートカットを作る（消したら作り直さない）"""
+    mark = DATA_DIR / "shortcut_done"
+    if os.name != "nt" or mark.exists():
+        return
+    pyw = Path(sys.executable).with_name("pythonw.exe")
+    ps = (
+        "$d=[Environment]::GetFolderPath('Desktop');$p=Join-Path $d 'ルカスタジオ.lnk';"
+        "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($p);"
+        f"$s.TargetPath='{pyw}';$s.Arguments='-s \"{APP_DIR / 'luka_studio.py'}\"';"
+        f"$s.WorkingDirectory='{APP_DIR}';$s.IconLocation='{APP_DIR / 'icon.ico'},0';"
+        "$s.Description='ルカスタジオ';$s.Save()"
+    )
+    enc = base64.b64encode(ps.encode("utf-16-le")).decode()
+    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", enc],
+                       capture_output=True, timeout=60, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if r.returncode == 0:
+        mark.write_text("ok")
+        log.info("デスクトップにショートカットを作りました")
+    else:
+        log.error("ショートカットを作れませんでした: %s", r.stderr.decode("cp932", errors="replace")[:500])
+
+
 def already_running():
     try:
         return http_json(f"http://127.0.0.1:{PORT}/api/status", timeout=10).get("app") == "luka"
     except Exception:  # noqa: BLE001
         return False
+
+
+def _safe(fn):
+    try:
+        fn()
+    except Exception:  # noqa: BLE001
+        log.exception("%s に失敗", fn.__name__)
 
 
 def main():
@@ -894,6 +925,7 @@ def main():
     log.info("起動しました port=%s", PORT)
     if show:
         open_window()
+    threading.Thread(target=lambda: _safe(make_desktop_shortcut), daemon=True).start()
     try:
         # 画面が閉じられて3分たったら終わる（作成中・学習中・自分の ComfyUI が使われている間は待つ）
         while running() or JOB.running() or time.time() - S.last_seen < IDLE_EXIT_SECONDS \

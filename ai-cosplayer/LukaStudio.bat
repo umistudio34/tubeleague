@@ -1,15 +1,11 @@
 @echo off
-chcp 65001 > nul
-cd /d "%~dp0app"
-title LukaStudio
-rem ComfyUI ポータブル版に入っている Python があればそれを使う
-set "PY="
-for %%P in ("%~dp0..\python_embeded\python.exe" "%~dp0..\..\python_embeded\python.exe" "%~dp0..\..\..\python_embeded\python.exe") do if exist %%P if not defined PY set "PY=%%~P"
-if defined PY ("%PY%" -s luka_studio.py & goto end)
-where py > nul 2>&1 && (py -3 luka_studio.py & goto end)
-where python > nul 2>&1 && (python luka_studio.py & goto end)
-echo Python が見つかりません。
-echo https://www.python.org/downloads/ から Python 3.10〜3.12 を入れてください。
-echo （インストール画面で「Add python.exe to PATH」にチェックを入れる）
-:end
-pause
+rem ルカスタジオを開く。ComfyUI を移動したら次の行の場所を書き換える。
+set "COMFY_ROOT=D:\ComfyUI"
+
+if not exist "%COMFY_ROOT%\python_embeded\pythonw.exe" (
+  echo ComfyUI was not found: %COMFY_ROOT%
+  echo Edit COMFY_ROOT in this file and try again.
+  pause
+  exit /b 1
+)
+start "" "%COMFY_ROOT%\python_embeded\pythonw.exe" -s "%~dp0app\luka_studio.py"

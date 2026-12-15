@@ -4,368 +4,590 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ルカスタジオ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8506a'/%3E%3Ccircle cx='16' cy='13' r='6' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M7 27c1.5-5 5-7 9-7s7.5 2 9 7' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <style>
-  :root { --bg:#16161b; --panel:#212129; --line:#34343f; --text:#ececf1; --sub:#9a9aab; --acc:#e08a6d; --ok:#6cc58c; --ng:#e06d6d; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
-  header { display:flex; align-items:center; gap:16px; padding:10px 18px; border-bottom:1px solid var(--line); }
-  header h1 { font-size:17px; margin:0; }
-  nav button { background:none; border:none; color:var(--sub); font-size:14px; padding:8px 12px; cursor:pointer; border-bottom:2px solid transparent; }
-  nav button.on { color:var(--text); border-color:var(--acc); }
-  #status { margin-left:auto; font-size:12px; color:var(--sub); }
-  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; background:var(--ng); }
-  .dot.ok { background:var(--ok); }
-  main { padding:16px 18px; }
-  .tab { display:none; } .tab.on { display:block; }
-  .row { display:flex; gap:16px; align-items:flex-start; }
-  .side { width:380px; flex:none; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
-  .grow { flex:1; min-width:0; }
-  label { display:block; color:var(--sub); font-size:12px; margin:10px 0 4px; }
-  input, select, textarea { width:100%; background:#15151a; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 8px; font:inherit; }
-  textarea { resize:vertical; min-height:90px; }
-  .two { display:flex; gap:8px; } .two > * { flex:1; }
-  button.main, button.sub { margin-top:12px; padding:9px 14px; border-radius:7px; border:none; font:inherit; cursor:pointer; }
-  button.main { background:var(--acc); color:#1b1b1b; font-weight:bold; width:100%; }
-  button.sub { background:#30303a; color:var(--text); }
-  button:disabled { opacity:.5; cursor:default; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative; }
-  .card img { width:100%; display:block; cursor:zoom-in; aspect-ratio:2/3; object-fit:cover; }
-  .card .act { display:flex; gap:4px; padding:6px; }
-  .card .act button { flex:1; font-size:11px; padding:5px; border-radius:5px; border:none; background:#30303a; color:var(--text); cursor:pointer; }
-  .card textarea { min-height:48px; font-size:12px; border-radius:0; border:none; border-top:1px solid var(--line); }
-  .note { color:var(--sub); font-size:12px; line-height:1.6; }
-  .msg { margin-top:10px; font-size:13px; min-height:18px; }
-  .msg.ng { color:var(--ng); } .msg.ok { color:var(--ok); }
-  #drop { border:2px dashed var(--line); border-radius:10px; padding:26px; text-align:center; color:var(--sub); margin-bottom:12px; cursor:pointer; }
-  #drop.over { border-color:var(--acc); color:var(--text); }
-  pre#log { background:#0f0f13; border:1px solid var(--line); border-radius:8px; padding:10px; height:260px; overflow:auto; font-size:11px; white-space:pre-wrap; margin-top:12px; }
-  #zoom { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
-  #zoom img { max-width:95vw; max-height:95vh; }
-  h2 { font-size:15px; margin:0 0 8px; }
-  .bar { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+:root {
+  color-scheme: light dark;
+  --bg: #f1ebec; --panel: #fdfbfb; --ink: #2b1a1f; --sub: #6d585e; --line: #dccdd1;
+  --accent: #a8506a; --on-accent: #fff; --soft: #f0dde3; --stage: #e6dcdf;
+  --bad: #a3322a; --bad-bg: #f8e4e1; --note: #6a4b00; --note-bg: #f8ecc9; --good: #2f7a4b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1416; --panel: #251c1f; --ink: #f0e6e9; --sub: #b39fa5; --line: #463439;
+    --accent: #e48aa4; --on-accent: #2a0f17; --soft: #44282f; --stage: #120d0e;
+    --bad: #ffaea4; --bad-bg: #43221f; --note: #f2d58a; --note-bg: #3a3018; --good: #8fd6a8;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.7 "Yu Gothic UI", "Meiryo", sans-serif; }
+button, textarea, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.app { display: grid; grid-template-columns: 392px minmax(0, 1fr); height: 100vh; }
+.controls { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.pane { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.head { padding: 16px 24px 0; }
+h1 { font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 0 8px; color: var(--sub); font-weight: 700; }
+.tabs button[aria-selected=true] { color: var(--ink); border-color: var(--accent); }
+.fields { flex: 1; overflow-y: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.submit { padding: 14px 24px 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+.row label { font-weight: 700; }
+.row .own { grid-column: 2; }
+.label { display: block; font-weight: 700; margin-bottom: 6px; padding: 0; }
+.hint { color: var(--sub); font-size: 13px; margin: 0; }
+select, textarea, input.text, .own { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+select option { background: var(--panel); color: var(--ink); }
+textarea { min-height: 68px; resize: vertical; display: block; }
+details textarea { min-height: 110px; font-size: 13px; }
+summary { cursor: pointer; font-weight: 700; }
+details > div { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.choices { display: flex; gap: 8px; }
+.choices label { flex: 1; position: relative; cursor: pointer; }
+.choices input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choices span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; border: 1px solid var(--line); border-radius: 8px; }
+.choices input:checked + span { background: var(--soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+.choices input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.shape { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 2px; }
+.shape.tall { width: 13px; height: 19px; }
+.shape.wide { width: 19px; height: 13px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plain { display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 14px; min-height: 38px; color: inherit; text-decoration: none; }
+.plain:hover { background: var(--soft); }
+.plain:disabled { opacity: .5; cursor: default; }
+.make { border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 17px; min-height: 52px; width: 100%; }
+.make:hover { filter: brightness(1.08); }
+.make:disabled { background: var(--soft); color: var(--sub); cursor: default; filter: none; }
+.alert, .note { border-radius: 8px; padding: 8px 12px; margin: 0; overflow-wrap: anywhere; font-size: 14px; }
+.alert { background: var(--bad-bg); color: var(--bad); }
+.note { background: var(--note-bg); color: var(--note); }
+.good { color: var(--good); margin: 0; }
+main { min-width: 0; overflow-y: auto; }
+.mpane { padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+.stage { background: var(--stage); border-radius: 12px; height: min(66vh, 780px); min-height: 360px; flex: none; display: grid; place-items: center; overflow: hidden; }
+.sheet { width: 100%; height: 100%; padding: 12px; display: grid; gap: 12px; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
+.sheet[data-n="2"] { grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); }
+.sheet[data-n="3"], .sheet[data-n="4"] { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+.sheet[data-n="5"], .sheet[data-n="6"], .sheet[data-n="7"], .sheet[data-n="8"] { grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
+.sheet button { border: 0; background: none; padding: 0; min-width: 0; min-height: 0; border-radius: 8px; }
+.sheet img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.message { text-align: center; padding: 24px; width: min(460px, 100%); }
+.message h2 { margin: 0 0 6px; font-size: 20px; }
+.message p { margin: 0; color: var(--sub); }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 18px 0 12px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .5s; }
+.bar.wait i { width: 28%; animation: slide 1.8s ease-in-out infinite alternate; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(257%); } }
+@media (prefers-reduced-motion: reduce) { .bar.wait i { animation: none; width: 100%; opacity: .4; } }
+.message .plain { margin-top: 18px; }
+.about { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; margin-top: -6px; }
+.about p { margin: 0; overflow-wrap: anywhere; }
+.about .meta { color: var(--sub); font-size: 13px; }
+.actions { display: flex; gap: 8px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+h2.list { font-size: 16px; margin: 0 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.item { border: 0; background: var(--stage); padding: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 2/3; min-width: 0; }
+.item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item[aria-current=true] { box-shadow: 0 0 0 3px var(--accent); }
+.dsgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; cursor: zoom-in; }
+.card textarea { min-height: 52px; font-size: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.card .plain { width: calc(100% - 12px); margin: 6px; min-height: 30px; font-size: 13px; }
+#drop { border: 2px dashed var(--line); border-radius: 12px; padding: 28px; text-align: center; color: var(--sub); cursor: pointer; }
+#drop.over { border-color: var(--accent); color: var(--ink); background: var(--soft); }
+pre.log { background: var(--stage); border-radius: 8px; padding: 12px; max-height: 320px; overflow: auto; font-size: 12px; white-space: pre-wrap; margin: 0; }
+.status { font-size: 13px; color: var(--sub); margin: 0; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--good); }
+#zoom { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; z-index: 9; cursor: zoom-out; }
+#zoom img { max-width: 96vw; max-height: 96vh; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .controls { border-right: 0; border-bottom: 1px solid var(--line); }
+  .fields { overflow: visible; padding: 18px 16px; }
+  .mpane { padding: 18px 16px; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>ルカスタジオ</h1>
-  <nav>
-    <button data-tab="gen" class="on">画像をつくる</button>
-    <button data-tab="lora">LoRA学習</button>
-    <button data-tab="cfg">設定</button>
-  </nav>
-  <div id="status"><span class="dot"></span>確認中…</div>
-</header>
-
-<main>
-<!-- ============ 生成 ============ -->
-<section class="tab on" id="tab-gen">
-  <div class="row">
-    <div class="side">
-      <label>プリセット（prompts フォルダから）</label>
-      <select id="preset"><option value="">— 自分で入力 —</option></select>
-      <label>ベースモデル</label>
-      <select id="ckpt"></select>
-      <div class="two">
-        <div><label>LoRA</label><select id="lora"></select></div>
-        <div style="flex:.5"><label>強さ</label><input id="lora_strength" type="number" step="0.05" value="0.8"></div>
+<div class="app">
+  <div class="controls">
+    <div class="head">
+      <h1>ルカスタジオ</h1>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="make" aria-selected="true">写真をつくる</button>
+        <button type="button" role="tab" data-tab="lora" aria-selected="false">顔を覚えさせる</button>
+        <button type="button" role="tab" data-tab="cfg" aria-selected="false">設定</button>
       </div>
-      <label>プロンプト（英語）</label>
-      <textarea id="prompt" rows="6"></textarea>
-      <label>ネガティブ（入れたくないもの）</label>
-      <textarea id="negative" rows="3" style="min-height:60px"></textarea>
-      <div class="two">
-        <div><label>サイズ</label>
-          <select id="size"><option value="832x1216">縦 832×1216</option><option value="1216x832">横 1216×832</option><option value="1024x1024">正方形 1024</option></select></div>
-        <div><label>枚数</label><input id="count" type="number" min="1" max="200" value="4"></div>
-      </div>
-      <div class="two">
-        <div><label>ステップ</label><input id="steps" type="number" value="30"></div>
-        <div><label>CFG</label><input id="cfg" type="number" step="0.5" value="5"></div>
-        <div><label>シード（空=ランダム）</label><input id="seed" placeholder="ランダム"></div>
-      </div>
-      <input type="hidden" id="folder" value="studio">
-      <button class="main" id="go">生成する</button>
-      <button class="sub" id="stop" style="width:100%">生成を止める（待ち行列も消す）</button>
-      <div class="msg" id="genmsg"></div>
     </div>
-    <div class="grow">
-      <div class="bar"><h2 style="margin:0">最近の画像</h2><span class="note" id="queue"></span></div>
-      <p class="note">「学習へ」を押すと、その画像を LoRA 学習用のデータセットに入れられます。</p>
-      <div class="grid" id="gallery"></div>
+
+    <!-- ===== つくる ===== -->
+    <form class="pane" data-pane="make" id="form" autocomplete="off">
+      <div class="fields">
+        <p class="hint">選んでボタンを押すだけで、ルカの写真ができます。</p>
+        <div id="lists" style="display:contents"></div>
+        <div>
+          <label class="label" for="extra">書き足したいこと（英語・なくてもOK）</label>
+          <textarea id="extra" maxlength="2000" placeholder="例：holding a cup of coffee, rainy window"></textarea>
+        </div>
+        <fieldset>
+          <legend class="label">向き</legend>
+          <div class="choices">
+            <label><input type="radio" name="shape" value="portrait" checked><span><i class="shape tall"></i>縦長</span></label>
+            <label><input type="radio" name="shape" value="square"><span><i class="shape"></i>正方形</span></label>
+            <label><input type="radio" name="shape" value="landscape"><span><i class="shape wide"></i>横長</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">枚数</legend>
+          <div class="choices">
+            <label><input type="radio" name="count" value="1"><span>1枚</span></label>
+            <label><input type="radio" name="count" value="2"><span>2枚</span></label>
+            <label><input type="radio" name="count" value="4" checked><span>4枚</span></label>
+            <label><input type="radio" name="count" value="8"><span>8枚</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="label" for="lora">ルカの顔（LoRA）</label>
+          <select id="lora"><option value="">使わない（顔は毎回変わる）</option></select>
+          <p class="hint" id="loraHint">「顔を覚えさせる」で学習すると、ここで選べるようになります。</p>
+        </div>
+        <details>
+          <summary>くわしい設定</summary>
+          <div>
+            <div><label class="label" for="ckpt">ベースモデル</label><select id="ckpt"></select></div>
+            <div class="two">
+              <div><label class="label" for="strength">顔の強さ</label><input class="text" id="strength" type="number" step="0.05" min="0" max="1.5" value="0.8"></div>
+              <div><label class="label" for="steps">ステップ</label><input class="text" id="steps" type="number" min="10" max="60" value="30"></div>
+            </div>
+            <div><label class="label" for="preset">プロンプトを自分で書く</label>
+              <select id="preset"><option value="">使わない（上の選択肢から作る）</option><option value="free">白紙から書く</option></select></div>
+            <textarea id="prompt" hidden placeholder="英語で書く" aria-label="プロンプト"></textarea>
+            <div><span class="label">避けたいもの</span>
+              <textarea id="negative" maxlength="3000" aria-label="避けたいもの"></textarea>
+              <p class="hint">「子どもに見える」などを避ける指定です。ふだんはそのままで大丈夫です。</p>
+              <button type="button" class="plain" id="resetNegative" style="margin-top:8px">最初の内容に戻す</button></div>
+          </div>
+        </details>
+      </div>
+      <div class="submit">
+        <p class="note" id="lmNote" hidden>LM Studio のモデルが読み込まれています。このまま作るととても遅くなることがあるので、LM Studio でモデルを解放（Eject）してから作ってください。</p>
+        <p class="alert" id="formError" role="alert" hidden></p>
+        <button class="make" id="make" disabled>準備しています</button>
+        <p class="status" id="gpu"></p>
+      </div>
+    </form>
+
+    <!-- ===== LoRA ===== -->
+    <div class="pane" data-pane="lora" hidden>
+      <div class="fields">
+        <p class="hint">同じ顔のルカの写真を20〜40枚集めて学習すると、どんな服や場所でも同じ顔で出せるようになります（これを LoRA と呼びます）。</p>
+        <div><label class="label" for="ds">写真のまとまり</label><select id="ds"></select></div>
+        <div id="newds"><label class="label" for="dsName">新しいまとまりの名前（半角英数字）</label><input class="text" id="dsName" value="luka_face"></div>
+        <details>
+          <summary>合言葉（トリガーワード）</summary>
+          <div>
+            <div class="two">
+              <div><label class="label" for="dsTrigger">合言葉</label><input class="text" id="dsTrigger" value="shrsluka"></div>
+              <div><label class="label" for="dsCls">種類</label><input class="text" id="dsCls" value="woman"></div>
+            </div>
+            <p class="hint">ルカなら shrsluka のままにしてください。写真をつくるときに自動で入ります。</p>
+            <button type="button" class="plain" id="dsSave">保存</button>
+          </div>
+        </details>
+        <div><label class="label" for="tCkpt">ベースモデル（写真づくりと同じもの）</label><select id="tCkpt"></select></div>
+        <div class="two">
+          <div><label class="label" for="tName">できる LoRA の名前</label><input class="text" id="tName" value="shrsluka_v1"></div>
+          <div><label class="label" for="tEpochs">学習の回数</label><input class="text" id="tEpochs" type="number" value="10" min="2" max="30"></div>
+        </div>
+        <p class="hint">学習中は GPU を使い切るので、写真づくりは止まります。目安は30枚で1〜2時間です。</p>
+      </div>
+      <div class="submit">
+        <p class="note" id="lmNote2" hidden>LM Studio のモデルを解放（Eject）してから学習してください。</p>
+        <p class="alert" id="trainError" role="alert" hidden></p>
+        <button type="button" class="plain" id="setup">学習の準備をする（最初の1回だけ・20〜40分）</button>
+        <button type="button" class="make" id="train">学習を始める</button>
+        <button type="button" class="plain" id="trainCancel" hidden>学習を止める</button>
+      </div>
+    </div>
+
+    <!-- ===== 設定 ===== -->
+    <div class="pane" data-pane="cfg" hidden>
+      <div class="fields">
+        <div><label class="label" for="cRoot">ComfyUI のフォルダ</label><input class="text" id="cRoot" placeholder="D:\ComfyUI"></div>
+        <div><label class="label" for="cUrl">ComfyUI のアドレス</label><input class="text" id="cUrl" placeholder="http://127.0.0.1:8188"></div>
+        <button type="button" class="plain" id="cSave">保存</button>
+        <p class="good" id="cfgMsg"></p>
+        <p class="hint" id="sysinfo"></p>
+        <p class="hint">ComfyUI まわりの共有メモ：D:\ComfyUI\SHARED_NOTES.md</p>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- ============ LoRA ============ -->
-<section class="tab" id="tab-lora">
-  <div class="row">
-    <div class="side">
-      <h2>1. データセット</h2>
-      <select id="ds"></select>
-      <div id="newds" style="display:none">
-        <label>データセット名（半角英数字）</label><input id="ds_name" value="luka_face">
-      </div>
-      <div class="two">
-        <div><label>トリガーワード</label><input id="ds_trigger" value="shrsluka"></div>
-        <div><label>種類</label><input id="ds_cls" value="woman"></div>
-      </div>
-      <button class="sub" id="ds_save">保存</button>
-      <p class="note">トリガーワードは、生成するときにプロンプトへ入れる合言葉です。ルカなら <b>shrsluka</b> のまま使ってください。</p>
-
-      <h2 style="margin-top:18px">2. 学習</h2>
-      <label>ベースモデル（生成に使うものと同じ）</label>
-      <select id="t_ckpt"></select>
-      <div class="two">
-        <div><label>できるLoRAの名前</label><input id="t_name" value="shrsluka_v1"></div>
-        <div style="flex:.6"><label>エポック数</label><input id="t_epochs" type="number" value="10"></div>
-      </div>
-      <button class="sub" id="setup" style="width:100%">学習環境をセットアップ（最初の1回だけ・20〜40分）</button>
-      <button class="main" id="train">学習を始める</button>
-      <button class="sub" id="cancel" style="width:100%">止める</button>
-      <div class="msg" id="trainmsg"></div>
-      <p class="note">学習中は GPU を使い切るので、ComfyUI での生成は止めておいてください。目安は 30枚で1〜2時間（GPUによる）。途中経過のLoRAも数エポックごとに保存されます。</p>
+  <main>
+    <div class="mpane" data-pane="make">
+      <section class="stage">
+        <div class="message" id="message" aria-live="polite">
+          <h2 id="msgTitle">準備しています</h2>
+          <div class="bar wait" id="bar"><i id="barFill"></i></div>
+          <p id="msgText"></p>
+          <button type="button" class="plain" id="cancel" hidden>中止する</button>
+        </div>
+        <div class="sheet" id="sheet" hidden></div>
+      </section>
+      <section class="about" id="about" hidden>
+        <div><p id="aboutText"></p><p class="meta" id="aboutMeta"></p></div>
+        <div class="actions">
+          <button type="button" class="plain" id="together" hidden>並べて見る</button>
+          <a class="plain" id="save" download>画像を保存</a>
+          <button type="button" class="plain" id="folder">フォルダを開く</button>
+          <button type="button" class="plain" id="toLora">学習用に入れる</button>
+          <button type="button" class="plain" id="reuse">この設定を使う</button>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <h2 class="list">これまでに作った写真</h2>
+        <div class="grid" id="grid"></div>
+      </section>
     </div>
-    <div class="grow">
-      <div id="drop">ここに画像をドラッグ＆ドロップ（またはクリックして選ぶ）<br><span class="note">顔がはっきり写った、同じ人物の画像を20〜40枚。角度・表情・服・背景はばらけているほど良い。</span></div>
-      <input type="file" id="file" multiple accept="image/*" style="display:none">
-      <div class="bar"><h2 style="margin:0" id="ds_title">画像</h2><span class="note" id="ds_count"></span></div>
-      <p class="note">各画像の下の欄には、その画像の<b>髪型・顔以外</b>の特徴（服・背景・表情など）を英語で書くと覚え方が良くなります（空でも学習できます）。入力欄から離れると自動で保存されます。</p>
-      <div class="grid" id="ds_grid"></div>
-      <pre id="log"></pre>
-    </div>
-  </div>
-</section>
 
-<!-- ============ 設定 ============ -->
-<section class="tab" id="tab-cfg">
-  <div class="side" style="width:520px">
-    <h2>ComfyUI とのつなぎ方</h2>
-    <p class="note">ふつうは空のままで自動で見つけます。見つからないときだけ入れてください。</p>
-    <label>ComfyUI のアドレス</label><input id="c_url" placeholder="例: http://127.0.0.1:8188">
-    <label>ComfyUI のフォルダ（models フォルダがある場所）</label><input id="c_dir" placeholder="例: C:\ComfyUI_windows_portable\ComfyUI">
-    <button class="main" id="c_save">保存</button>
-    <div class="msg" id="cfgmsg"></div>
-    <div class="note" id="sysinfo" style="margin-top:14px"></div>
-  </div>
-</section>
-</main>
-<div id="zoom"><img></div>
+    <div class="mpane" data-pane="lora" hidden>
+      <div id="drop">ここに写真をドラッグ＆ドロップ（またはクリックして選ぶ）<br>
+        <span class="hint">顔がはっきり写った、同じ顔の写真を20〜40枚。角度・表情・服・背景はばらばらなほど良い。<br>「写真をつくる」で作った写真は「学習用に入れる」ボタンでも入れられます。</span></div>
+      <input type="file" id="file" multiple accept="image/*" hidden>
+      <div><h2 class="list" id="dsTitle">写真</h2>
+        <p class="hint">写真の下の欄には、顔以外の特徴（服・背景・表情など）を英語で書くと覚え方が良くなります（空でも大丈夫）。</p></div>
+      <div class="dsgrid" id="dsGrid"></div>
+      <section><h2 class="list">進み具合</h2><pre class="log" id="log">（準備や学習の記録がここに出ます）</pre></section>
+    </div>
+
+    <div class="mpane" data-pane="cfg" hidden></div>
+  </main>
+</div>
+<div id="zoom" hidden><img alt=""></div>
 
 <script>
-const $ = s => document.querySelector(s);
-const api = async (path, body, raw) => {
-  const opt = body === undefined ? {} : { method:"POST", body: raw ? body : JSON.stringify(body) };
-  const r = await fetch(path, opt);
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error || r.statusText);
-  return j;
-};
-const msg = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "ng"); };
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const form = $("form"), CUSTOM = "__custom__";
+const SHAPES = { square: "正方形", portrait: "縦長", landscape: "横長" };
+let options = null, last = null, images = [], view = null, sending = false, seenJob = null, drawn = "", offline = 0, dsName = "";
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + b.dataset.tab));
+const mins = s => s < 60 ? `${s}秒` : `${Math.floor(s / 60)}分${s % 60 ? `${s % 60}秒` : ""}`;
+const choice = name => form.elements[name].value;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function api(path, body, raw) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "X-Luka": "1" }, body: raw ? body : JSON.stringify(body) };
+  if (body !== undefined && !raw) opt.headers["Content-Type"] = "application/json";
+  const r = await fetch(path, opt);
+  const answer = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(answer.error || "うまくいきませんでした。もう一度試してください。");
+  return answer;
+}
+const showError = (id, text) => { $(id).textContent = text || ""; $(id).hidden = !text; };
+
+// ---------- タブ
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  const tab = b.dataset.tab;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== tab);
+  if (tab === "lora") loadDatasets(dsName);
 });
-$("#zoom").onclick = () => $("#zoom").style.display = "none";
-const zoom = src => { $("#zoom img").src = src; $("#zoom").style.display = "flex"; };
+const zoom = src => { $("zoom").querySelector("img").src = src; $("zoom").hidden = false; };
+$("zoom").onclick = () => $("zoom").hidden = true;
+
+// ---------- 選択肢
+function buildLists() {
+  for (const { key, label, names } of options.lists) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const l = document.createElement("label");
+    l.htmlFor = "pick_" + key; l.textContent = label;
+    const s = document.createElement("select");
+    s.id = "pick_" + key;
+    names.forEach(n => s.add(new Option(n, n)));
+    s.add(new Option("自分で書く…（英語）", CUSTOM));
+    const own = document.createElement("input");
+    own.id = "own_" + key; own.className = "own"; own.maxLength = 500; own.hidden = true;
+    own.setAttribute("aria-label", label + "を自分で書く");
+    s.onchange = () => { own.hidden = s.value !== CUSTOM; if (!own.hidden) own.focus(); showError("formError"); };
+    row.append(l, s, own);
+    $("lists").append(row);
+  }
+  $("negative").value = options.negative;
+  options.presets.forEach((p, i) => $("preset").add(new Option("プリセット：" + p.label, "p" + i)));
+}
+$("preset").onchange = () => {
+  const v = $("preset").value;
+  $("prompt").hidden = !v;
+  document.querySelectorAll("#lists select, #lists input").forEach(e => e.disabled = !!v);
+  if (v.startsWith("p")) {
+    const p = options.presets[+v.slice(1)];
+    $("prompt").value = p.prompt; $("negative").value = p.negative;
+  }
+};
+$("resetNegative").onclick = () => $("negative").value = options.negative;
+
+function fillSelect(sel, items, first, prefer) {
+  const key = items.join("|");
+  if (sel.dataset.key === key) return;
+  const cur = sel.value;
+  sel.dataset.key = key;
+  sel.innerHTML = "";
+  if (first) sel.add(new Option(first, ""));
+  items.forEach(i => sel.add(new Option(i, i)));
+  if (items.includes(cur)) sel.value = cur;
+  else { const p = items.find(i => prefer.test(i)); if (p) sel.value = p; }
+}
+
+function readForm() {
+  const choices = {};
+  for (const { key } of options.lists) choices[key] = { name: $("pick_" + key).value, own: $("own_" + key).value };
+  const v = $("preset").value, preset = v.startsWith("p") ? options.presets[+v.slice(1)] : null;
+  return { mode: v ? "free" : "pick", choices, extra: $("extra").value, prompt: $("prompt").value,
+    negative: $("negative").value, shape: choice("shape"), count: +choice("count"),
+    checkpoint: $("ckpt").value, lora: $("lora").value, lora_strength: +$("strength").value, steps: +$("steps").value,
+    trigger: "shrsluka", folder: preset ? preset.folder : "studio" };
+}
+function fillForm(s) {
+  if (s.choices) for (const { key } of options.lists) {
+    const c = s.choices[key]; if (!c) continue;
+    const sel = $("pick_" + key);
+    sel.value = c.name; if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+    $("own_" + key).value = c.own || ""; $("own_" + key).hidden = sel.value !== CUSTOM;
+  }
+  $("extra").value = s.extra || "";
+  $("preset").value = s.mode === "free" ? "free" : ""; $("preset").onchange();
+  if (s.mode === "free") $("prompt").value = s.prompt || "";
+  if (s.negative) $("negative").value = s.negative;
+  form.elements.shape.value = s.shape; form.elements.count.value = s.count;
+  if ([...$("lora").options].some(o => o.value === (s.lora || ""))) $("lora").value = s.lora || "";
+}
+
+// ---------- 表示
+function stageMessage(title, text, percent, canCancel) {
+  $("sheet").hidden = true; $("message").hidden = false;
+  $("msgTitle").textContent = title; $("msgText").textContent = text;
+  $("bar").hidden = percent === undefined;
+  $("bar").className = percent === null ? "bar wait" : "bar";
+  $("barFill").style.width = percent === null || percent === undefined ? "" : percent + "%";
+  $("cancel").hidden = !canCancel;
+}
+const shown = () => !view ? [] : images.filter(i => view.id ? i.id === view.id : i.batch === view.batch);
+
+function drawStage() {
+  const j = last && last.job;
+  if (j && j.state === "running") {
+    $("about").hidden = true;
+    return stageMessage(j.cancel ? "中止しています" : "作っています",
+      `${j.title}　${j.finished}/${j.count}枚できました（${mins(j.elapsed)}）`,
+      j.finished ? Math.round(j.finished / j.count * 100) : null, !j.cancel);
+  }
+  const list = shown();
+  if (!list.length) {
+    $("about").hidden = true;
+    if (!last) return stageMessage("準備しています", "", null);
+    if (last.problem) return stageMessage("準備ができていません", last.problem);
+    if (!last.ready) return stageMessage("ComfyUI を起動しています", "初回は1〜2分かかります。", null);
+    if (j && (j.state === "error" || j.state === "cancelled")) return stageMessage(j.state === "error" ? "うまくいきませんでした" : "中止しました", j.message || "");
+    return stageMessage("左で選んで「写真をつくる」", "できた写真はここに大きく出ます。");
+  }
+  const key = list.map(i => i.id).join();
+  if (drawn !== key) {
+    drawn = key;
+    $("sheet").dataset.n = list.length;
+    $("sheet").innerHTML = list.map(i => `<button type="button" data-id="${i.id}" title="クリックで大きく"><img src="/image/${i.id}" alt=""></button>`).join("");
+  }
+  $("message").hidden = true; $("sheet").hidden = false;
+  const r = list[0], one = list.length === 1;
+  $("about").hidden = false;
+  $("aboutText").textContent = r.title + (one ? "" : `（${list.length}枚）`);
+  $("aboutMeta").textContent = `${SHAPES[r.shape] || ""}・${new Date(r.created * 1000).toLocaleString("ja-JP")}` + (one ? `・シード ${r.seed}` : "") + (r.settings.lora ? `・顔：${r.settings.lora}` : "");
+  $("save").href = `/image/${r.id}`;
+  $("save").hidden = $("folder").hidden = $("toLora").hidden = !one;
+  $("together").hidden = !view.id || images.filter(i => i.batch === r.batch).length < 2;
+}
+$("sheet").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (view.id) zoom(`/image/${b.dataset.id}`); else { view = { id: b.dataset.id }; drawStage(); drawLibrary(); }
+};
+$("together").onclick = () => { view = { batch: shown()[0].batch }; drawStage(); drawLibrary(); };
+$("folder").onclick = () => api("/api/open-folder", { id: shown()[0].id }).catch(e => showError("formError", e.message));
+$("reuse").onclick = () => fillForm(shown()[0].settings);
+$("toLora").onclick = async () => {
+  const name = dsName || $("dsName").value.trim();
+  try {
+    await api("/api/dataset/create", { name, trigger: $("dsTrigger").value, cls: $("dsCls").value, update: true });
+    await api("/api/dataset/from-image", { name, id: shown()[0].id });
+    dsName = name; $("toLora").textContent = `「${name}」に入れました`;
+    setTimeout(() => $("toLora").textContent = "学習用に入れる", 2500);
+  } catch (e) { showError("formError", e.message); }
+};
+$("cancel").onclick = () => api("/api/cancel", {}).catch(e => showError("formError", e.message));
+
+function drawLibrary() {
+  $("library").hidden = !images.length;
+  const cur = view && view.id;
+  $("grid").innerHTML = images.slice(0, 300).map(i =>
+    `<button type="button" class="item" data-id="${i.id}" aria-current="${cur === i.id}" title="${esc(i.title)}"><img loading="lazy" src="/thumb/${i.id}" alt=""></button>`).join("");
+}
+$("grid").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = { id: b.dataset.id }; drawStage(); drawLibrary(); $("about").scrollIntoView({ block: "nearest" });
+};
+async function loadImages() { images = await api("/api/images"); }
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (sending) return;
+  showError("formError");
+  sending = true; drawButton();
+  try { await api("/api/create", readForm()); view = null; last = await api("/api/status"); }
+  catch (err) { showError("formError", err.message); }
+  sending = false; drawStage(); drawButton();
+};
+function drawButton() {
+  const busy = last && last.job && last.job.state === "running";
+  const training = last && last.training.running;
+  $("make").disabled = sending || !last || !last.ready || busy || training || !$("ckpt").value;
+  $("make").textContent = !last || !last.ready ? "準備しています" : busy || sending ? "作っています…" : training ? "学習中は作れません" : "写真をつくる";
+}
 
 // ---------- 状態
-let status = null;
-function fillSelect(sel, items, first) {
-  const cur = sel.value;
-  sel.innerHTML = (first ? `<option value="">${first}</option>` : "") + items.map(i => `<option>${esc(i)}</option>`).join("");
-  if (items.includes(cur)) sel.value = cur;
-  else { const j = items.find(i => /juggernaut/i.test(i)); if (j) sel.value = j; }
-}
-async function refreshStatus() {
-  try { status = await api("/api/status"); } catch { return; }
-  const c = status.comfy;
-  $("#status").innerHTML = c.ok
-    ? `<span class="dot ok"></span>ComfyUI 接続中（${esc(c.gpu.replace(/^cuda:\d+ /, "").split(" : ")[0])} / ${c.vram_gb}GB）`
-    : `<span class="dot"></span>ComfyUI が見つかりません。ComfyUI を起動してください`;
-  if (c.ok) {
-    fillSelect($("#ckpt"), c.checkpoints); fillSelect($("#t_ckpt"), c.checkpoints);
-    fillSelect($("#lora"), c.loras, "使わない");
+async function tick() {
+  try { last = await api("/api/status"); offline = 0; }
+  catch { if (++offline > 2) stageMessage("アプリが止まっています", "LukaStudio.bat を開き直してください。"); return; }
+  const c = last.comfy || {};
+  $("gpu").innerHTML = last.ready && c.gpu ? `<span class="dot"></span>${esc(c.gpu)}（${c.vram_gb}GB）` : "";
+  if (c.checkpoints) {
+    fillSelect($("ckpt"), c.checkpoints, "", /jugger/i); fillSelect($("tCkpt"), c.checkpoints, "", /jugger/i);
+    fillSelect($("lora"), c.loras, "使わない（顔は毎回変わる）", /shrsluka|luka/i);
+    $("loraHint").hidden = c.loras.length > 0;
+    if (!c.checkpoints.length) showError("formError", "ベースモデルがありません。C:\\ComfyUI_models\\checkpoints に Juggernaut XL を置いて、アプリを開き直してください。");
   }
-  $("#c_url").placeholder = c.ok ? c.url : "例: http://127.0.0.1:8188";
-  if (document.activeElement !== $("#c_url")) $("#c_url").value = status.config.comfy_url || "";
-  if (document.activeElement !== $("#c_dir")) $("#c_dir").value = status.config.comfy_dir || "";
-  $("#sysinfo").innerHTML = c.ok ? `GPU: ${esc(c.gpu)}<br>VRAM: ${c.vram_gb}GB<br>モデル: ${c.checkpoints.length}本 / LoRA: ${c.loras.length}本` : "";
-  $("#setup").textContent = status.trainer_ready ? "学習環境：準備OK（入れ直す場合はここ）" : "学習環境をセットアップ（最初の1回だけ・20〜40分）";
-  showJob(status.job);
+  $("lmNote").hidden = $("lmNote2").hidden = !last.lm_loaded;
+  $("sysinfo").textContent = c.gpu ? `GPU：${c.gpu}（${c.vram_gb}GB）／モデル ${c.checkpoints.length}本／LoRA ${c.loras.length}本` : "";
+  if (document.activeElement !== $("cRoot")) $("cRoot").value = last.config.comfy_root || "";
+  if (document.activeElement !== $("cUrl")) $("cUrl").value = last.config.comfy_url || "";
+  const j = last.job;
+  if (j && j.state !== "running" && seenJob !== j.id + j.state) {
+    seenJob = j.id + j.state;
+    await loadImages();
+    if (j.made) view = { batch: j.id };
+    drawLibrary();
+  } else if (j && j.state === "running" && j.made > images.filter(i => i.batch === j.id).length) {
+    await loadImages(); drawLibrary();
+  }
+  drawTraining(last.training);
+  drawStage(); drawButton();
 }
 
-// ---------- 生成
-let presetList = [];
-async function loadPresets() {
-  presetList = await api("/api/presets");
-  $("#preset").innerHTML += presetList.map((p, i) => `<option value="${i}">${esc(p.label)}（${p.count}枚）</option>`).join("");
-}
-$("#preset").onchange = () => {
-  const p = presetList[$("#preset").value];
-  if (!p) { $("#folder").value = "studio"; return; }
-  $("#prompt").value = p.prompt; $("#negative").value = p.negative; $("#count").value = p.count;
-  $("#size").value = `${p.width}x${p.height}`; $("#steps").value = p.steps; $("#cfg").value = p.cfg;
-  $("#folder").value = p.folder; $("#lora_strength").value = p.lora_strength;
-  if (p.lora) {
-    if ([...$("#lora").options].some(o => o.value === p.lora)) $("#lora").value = p.lora;
-    else msg($("#genmsg"), `このプリセットは LoRA「${p.lora}」を使います。まだ無いので、先に LoRA 学習をしてください。`);
-  } else $("#lora").value = "";
-};
-$("#go").onclick = async () => {
-  const [w, h] = $("#size").value.split("x");
-  if (!$("#prompt").value.trim()) return msg($("#genmsg"), "プロンプトを入れてください");
-  $("#go").disabled = true;
-  try {
-    const r = await api("/api/generate", {
-      checkpoint: $("#ckpt").value, lora: $("#lora").value, lora_strength: $("#lora_strength").value,
-      prompt: $("#prompt").value, negative: $("#negative").value, width: w, height: h,
-      count: $("#count").value, steps: $("#steps").value, cfg: $("#cfg").value, seed: $("#seed").value,
-      folder: $("#folder").value });
-    msg($("#genmsg"), `${r.ids.length}枚を順番待ちに入れました。できたものから右に出ます。`, true);
-  } catch (e) { msg($("#genmsg"), e.message); }
-  $("#go").disabled = false;
-};
-$("#stop").onclick = async () => { try { await api("/api/comfy/interrupt", {}); msg($("#genmsg"), "止めました", true); } catch (e) { msg($("#genmsg"), e.message); } };
-
-let lastGallery = "";
-async function refreshGallery() {
-  let r; try { r = await api("/api/images"); } catch { return; }
-  $("#queue").textContent = r.queue ? `生成中・順番待ち ${r.queue} 件` : "";
-  const key = r.images.map(i => i.filename).join();
-  if (key === lastGallery) return; lastGallery = key;
-  $("#gallery").innerHTML = r.images.map(i => {
-    const src = `/api/view?filename=${encodeURIComponent(i.filename)}&subfolder=${encodeURIComponent(i.subfolder)}`;
-    return `<div class="card"><img loading="lazy" src="${src}" data-src="${src}">
-      <div class="act"><button data-f="${esc(i.filename)}" data-s="${esc(i.subfolder)}">学習へ</button></div></div>`;
-  }).join("") || `<p class="note">まだ画像がありません。</p>`;
-}
-$("#gallery").onclick = async e => {
-  if (e.target.tagName === "IMG") return zoom(e.target.dataset.src);
-  const b = e.target.closest("button"); if (!b) return;
-  const name = $("#ds").value;
-  if (!name || name === "__new") { alert("先に「LoRA学習」タブでデータセットを作ってください"); return; }
-  b.disabled = true;
-  try { await api("/api/dataset/from-output", { name, filename: b.dataset.f, subfolder: b.dataset.s }); b.textContent = `${name} に追加済み`; loadDatasets(name); }
-  catch (err) { b.textContent = "失敗"; b.title = err.message; }
-};
-
-// ---------- データセット
+// ---------- LoRA
 async function loadDatasets(select) {
   const list = await api("/api/datasets");
-  $("#ds").innerHTML = list.map(d => `<option value="${esc(d.name)}">${esc(d.name)}（${d.count}枚）</option>`).join("")
-    + `<option value="__new">＋ 新しく作る</option>`;
-  $("#ds").value = select || (list[0] ? list[0].name : "__new");
-  onDs();
+  $("ds").innerHTML = "";
+  list.forEach(d => $("ds").add(new Option(`${d.name}（${d.count}枚）`, d.name)));
+  $("ds").add(new Option("＋ 新しく作る", "__new"));
+  $("ds").value = list.some(d => d.name === select) ? select : (list[0] ? list[0].name : "__new");
+  await onDs();
 }
-function onDs() {
-  const isNew = $("#ds").value === "__new";
-  $("#newds").style.display = isNew ? "block" : "none";
-  $("#ds_save").textContent = isNew ? "データセットを作る" : "トリガーワードを保存";
-  loadDataset();
-}
-$("#ds").onchange = onDs;
-$("#ds_save").onclick = async () => {
-  const isNew = $("#ds").value === "__new";
-  const name = isNew ? $("#ds_name").value.trim() : $("#ds").value;
-  try {
-    await api("/api/dataset/create", { name, trigger: $("#ds_trigger").value, cls: $("#ds_cls").value, update: !isNew });
-    await loadDatasets(name); msg($("#trainmsg"), "保存しました", true);
-  } catch (e) { msg($("#trainmsg"), e.message); }
-};
-async function loadDataset() {
-  const name = $("#ds").value;
-  if (!name || name === "__new") { $("#ds_grid").innerHTML = ""; $("#ds_title").textContent = "画像"; $("#ds_count").textContent = ""; return; }
-  const d = await api("/api/dataset?name=" + encodeURIComponent(name));
-  $("#ds_trigger").value = d.trigger; $("#ds_cls").value = d.cls;
-  $("#t_name").value = $("#t_name").dataset.touched ? $("#t_name").value : `${d.trigger}_v1`;
-  $("#ds_title").textContent = `「${name}」の画像`;
-  $("#ds_count").textContent = `${d.images.length}枚` + (d.images.length < 20 ? "（20枚以上がおすすめ）" : "");
-  $("#ds_grid").innerHTML = d.images.map(i => {
-    const src = `/api/dataset/image?name=${encodeURIComponent(name)}&file=${encodeURIComponent(i.file)}&t=${Date.now()}`;
-    return `<div class="card"><img loading="lazy" src="${src}" data-src="${src}">
-      <textarea data-file="${esc(i.file)}" placeholder="例: smiling, white blouse, outdoors">${esc(i.caption)}</textarea>
-      <div class="act"><button data-del="${esc(i.file)}">外す</button></div></div>`;
+async function onDs() {
+  const isNew = $("ds").value === "__new";
+  dsName = isNew ? "" : $("ds").value;
+  $("newds").hidden = !isNew;
+  if (isNew) { $("dsGrid").innerHTML = ""; $("dsTitle").textContent = "写真（まだありません）"; return; }
+  const d = await api("/api/dataset?name=" + encodeURIComponent(dsName));
+  $("dsTrigger").value = d.trigger; $("dsCls").value = d.cls;
+  if (!$("tName").dataset.touched) $("tName").value = `${d.trigger}_v1`;
+  $("dsTitle").textContent = `「${dsName}」の写真 ${d.images.length}枚` + (d.images.length < 20 ? "（20枚以上がおすすめ）" : "");
+  $("dsGrid").innerHTML = d.images.map(i => {
+    const src = `/api/dataset/image?name=${encodeURIComponent(dsName)}&file=${encodeURIComponent(i.file)}`;
+    return `<div class="card"><img loading="lazy" src="${src}" alt="" data-src="${src}">
+      <textarea data-file="${esc(i.file)}" placeholder="例: smiling, white blouse, outdoors" aria-label="写真のメモ">${esc(i.caption)}</textarea>
+      <button type="button" class="plain" data-del="${esc(i.file)}">外す</button></div>`;
   }).join("");
 }
-$("#t_name").oninput = () => $("#t_name").dataset.touched = "1";
-$("#ds_grid").onclick = async e => {
+$("ds").onchange = onDs;
+$("tName").oninput = () => $("tName").dataset.touched = "1";
+$("dsSave").onclick = async () => {
+  const isNew = $("ds").value === "__new", name = isNew ? $("dsName").value.trim() : $("ds").value;
+  try { await api("/api/dataset/create", { name, trigger: $("dsTrigger").value, cls: $("dsCls").value, update: !isNew }); await loadDatasets(name); }
+  catch (e) { showError("trainError", e.message); }
+};
+$("dsGrid").onclick = async e => {
   if (e.target.tagName === "IMG") return zoom(e.target.dataset.src);
   const f = e.target.dataset && e.target.dataset.del; if (!f) return;
-  await api("/api/dataset/delete-image", { name: $("#ds").value, file: f }); loadDataset(); loadDatasets($("#ds").value);
+  await api("/api/dataset/delete-image", { name: dsName, file: f }); loadDatasets(dsName);
 };
-$("#ds_grid").addEventListener("focusout", async e => {
-  if (e.target.tagName !== "TEXTAREA") return;
-  await api("/api/dataset/caption", { name: $("#ds").value, file: e.target.dataset.file, caption: e.target.value });
+$("dsGrid").addEventListener("focusout", e => {
+  if (e.target.tagName === "TEXTAREA") api("/api/dataset/caption", { name: dsName, file: e.target.dataset.file, caption: e.target.value });
 });
 async function upload(files) {
-  let name = $("#ds").value;
-  if (!name || name === "__new") {
-    name = $("#ds_name").value.trim();
-    try { await api("/api/dataset/create", { name, trigger: $("#ds_trigger").value, cls: $("#ds_cls").value }); }
-    catch (e) { return msg($("#trainmsg"), e.message); }
+  showError("trainError");
+  let name = dsName;
+  if (!name) {
+    name = $("dsName").value.trim();
+    try { await api("/api/dataset/create", { name, trigger: $("dsTrigger").value, cls: $("dsCls").value }); }
+    catch (e) { return showError("trainError", e.message); }
   }
   let ok = 0;
   for (const f of files) {
     if (!f.type.startsWith("image/")) continue;
-    msg($("#trainmsg"), `追加中… ${ok + 1}/${files.length}`, true);
+    $("dsTitle").textContent = `入れています… ${ok + 1}/${files.length}`;
     try { await api(`/api/dataset/upload?name=${encodeURIComponent(name)}&filename=${encodeURIComponent(f.name)}`, f, true); ok++; }
-    catch (e) { msg($("#trainmsg"), `${f.name}: ${e.message}`); }
+    catch (e) { showError("trainError", `${f.name}: ${e.message}`); }
   }
-  msg($("#trainmsg"), `${ok}枚追加しました`, true);
   await loadDatasets(name);
 }
-const drop = $("#drop");
-drop.onclick = () => $("#file").click();
-$("#file").onchange = () => { upload([...$("#file").files]); $("#file").value = ""; };
+const drop = $("drop");
+drop.onclick = () => $("file").click();
+$("file").onchange = () => { upload([...$("file").files]); $("file").value = ""; };
 drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
 drop.ondragleave = () => drop.classList.remove("over");
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); upload([...e.dataTransfer.files]); };
 
-// ---------- 学習
-$("#setup").onclick = async () => {
-  if (status && status.trainer_ready && !confirm("学習環境はもう準備できています。入れ直しますか？")) return;
-  try { await api("/api/setup", {}); msg($("#trainmsg"), "セットアップを始めました。下のログに進み具合が出ます。", true); pollJob(); }
-  catch (e) { msg($("#trainmsg"), e.message); }
+$("setup").onclick = async () => {
+  if (last && last.trainer_ready && !confirm("学習の準備はもうできています。入れ直しますか？")) return;
+  try { showError("trainError"); await api("/api/setup", {}); tick(); } catch (e) { showError("trainError", e.message); }
 };
-$("#train").onclick = async () => {
-  const name = $("#ds").value;
-  if (!name || name === "__new") return msg($("#trainmsg"), "データセットを選んでください");
+$("train").onclick = async () => {
+  if (!dsName) return showError("trainError", "写真のまとまりを選ぶか、写真を入れてください。");
   try {
-    const r = await api("/api/train", { dataset: name, checkpoint: $("#t_ckpt").value, output_name: $("#t_name").value.trim(), epochs: $("#t_epochs").value });
-    msg($("#trainmsg"), `学習を始めました（全 ${r.steps} ステップ）。下のログに進み具合が出ます。`, true); pollJob();
-  } catch (e) { msg($("#trainmsg"), e.message); }
+    showError("trainError");
+    await api("/api/train", { dataset: dsName, checkpoint: $("tCkpt").value, output_name: $("tName").value.trim(), epochs: +$("tEpochs").value });
+    tick();
+  } catch (e) { showError("trainError", e.message); }
 };
-$("#cancel").onclick = async () => { await api("/api/job/cancel", {}); };
-function showJob(j) {
-  if (!j) return;
-  $("#log").textContent = j.log || "（セットアップや学習のログがここに出ます）";
-  $("#log").scrollTop = $("#log").scrollHeight;
-  $("#train").disabled = $("#setup").disabled = j.running;
-  $("#cancel").style.display = j.running ? "block" : "none";
-}
-let jobTimer = null;
-function pollJob() {
-  clearInterval(jobTimer);
-  jobTimer = setInterval(async () => {
-    const j = await api("/api/job"); showJob(j);
-    if (!j.running) { clearInterval(jobTimer); refreshStatus(); }
-  }, 2000);
+$("trainCancel").onclick = () => api("/api/job/cancel", {});
+function drawTraining(t) {
+  if (!t) return;
+  const log = $("log"), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+  if (t.log && log.textContent !== t.log) { log.textContent = t.log; if (atEnd) log.scrollTop = log.scrollHeight; }
+  $("train").disabled = $("setup").disabled = t.running;
+  $("train").textContent = t.running ? `${t.kind}中…` : "学習を始める";
+  $("trainCancel").hidden = !t.running;
+  $("setup").textContent = last.trainer_ready ? "学習の準備：できています" : "学習の準備をする（最初の1回だけ・20〜40分）";
 }
 
 // ---------- 設定
-$("#c_save").onclick = async () => {
-  try { await api("/api/config", { comfy_url: $("#c_url").value, comfy_dir: $("#c_dir").value }); msg($("#cfgmsg"), "保存しました", true); refreshStatus(); }
-  catch (e) { msg($("#cfgmsg"), e.message); }
+$("cSave").onclick = async () => {
+  try { await api("/api/config", { comfy_root: $("cRoot").value, comfy_url: $("cUrl").value }); $("cfgMsg").textContent = "保存しました"; tick(); }
+  catch (e) { $("cfgMsg").textContent = e.message; }
 };
 
 // ---------- 起動
 (async () => {
-  await refreshStatus(); await loadPresets(); await loadDatasets(); refreshGallery();
-  if (status && status.job.running) pollJob();
-  setInterval(refreshGallery, 3000); setInterval(refreshStatus, 15000);
+  options = await api("/api/options");
+  buildLists();
+  await loadImages(); drawLibrary();
+  if (images.length) view = { batch: images[0].batch };
+  await tick();
+  setInterval(tick, 2000);
 })();
 </script>
 </body>

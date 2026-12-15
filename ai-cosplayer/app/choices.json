@@ -1,0 +1,60 @@
+{
+  "_説明": "ルカスタジオの「選ぶだけ」の選択肢。[画面に出す名前, 英語の指定] の組で増やせる。保存してアプリを開き直すと反映される。",
+  "base": "photo, {trigger}26 year old japanese woman, mature face, adult, long milk tea beige hair, see-through bangs, mole under mouth, small silver stud earring, subtle makeup, natural skin texture, high quality",
+  "negative": "child, teen, underage, young-looking, loli, school uniform, cartoon, anime, illustration, 3d render, doll, plastic skin, overexposed, deformed, bad anatomy, extra fingers, missing fingers, extra limbs, blurry, watermark, text, logo, celebrity",
+  "lists": [
+    {"key": "outfit", "label": "衣装", "items": [
+      ["ニット（私服）", "wearing a cream knit sweater and a long skirt"],
+      ["白シャツ", "wearing an oversized white shirt"],
+      ["オフィス", "wearing a white blouse and a navy pencil skirt, office lady"],
+      ["黒ドレス", "wearing an elegant black evening dress"],
+      ["浴衣", "wearing a navy yukata with a floral pattern, hair up"],
+      ["バニー（黒）", "black bunny girl costume, black bunny ears headband, white collar and cuffs, black pantyhose"],
+      ["メイド", "classic black and white maid outfit, white headdress, frilled apron"],
+      ["ナース", "white nurse uniform, nurse cap"],
+      ["チアガール", "cheerleader outfit, pom poms"],
+      ["水着（白）", "white bikini"],
+      ["ルームウェア", "wearing a soft pastel loungewear set"]
+    ]},
+    {"key": "place", "label": "場所", "items": [
+      ["カフェ", "cozy cafe background"],
+      ["ホテルの部屋", "luxury hotel room background"],
+      ["自分の部屋", "cozy bedroom background"],
+      ["白いスタジオ", "plain white photo studio background"],
+      ["海辺", "sandy beach and ocean background"],
+      ["夜の街", "city street at night background, bokeh lights"],
+      ["和室", "traditional japanese tatami room background"],
+      ["プール", "poolside background"]
+    ]},
+    {"key": "pose", "label": "ポーズ", "items": [
+      ["立っている", "standing, relaxed pose"],
+      ["座っている", "sitting on a chair"],
+      ["ベッドに座る", "sitting on the edge of a bed"],
+      ["振り返り", "looking back over her shoulder"],
+      ["寝そべり", "lying on her side, propped up on one elbow"],
+      ["自撮り風", "selfie angle, holding the camera with one arm"],
+      ["髪を触る", "touching her hair with one hand"]
+    ]},
+    {"key": "face", "label": "表情", "items": [
+      ["やさしい微笑み", "gentle closed-mouth smile"],
+      ["笑顔", "bright happy smile"],
+      ["クール", "cool calm expression"],
+      ["照れ", "shy blushing expression, looking slightly away"],
+      ["ウインク", "playful wink"],
+      ["見つめる", "looking straight at the viewer, soft gaze"]
+    ]},
+    {"key": "shot", "label": "写り方", "items": [
+      ["上半身", "upper body shot"],
+      ["顔のアップ", "close-up portrait"],
+      ["ひざ上", "cowboy shot, from thighs up"],
+      ["全身", "full body shot"]
+    ]},
+    {"key": "light", "label": "光", "items": [
+      ["窓の自然光", "soft window light, 85mm lens, shallow depth of field"],
+      ["夕方", "warm golden hour sunlight, 85mm lens"],
+      ["夜・暖かいランプ", "warm lamp light at night, 50mm lens"],
+      ["スタジオ照明", "professional studio lighting, softbox, 85mm lens"],
+      ["ネオン", "neon lights, cinematic lighting, 35mm lens"]
+    ]}
+  ]
+}

@@ -878,7 +878,7 @@ def open_window():
 
 def make_desktop_shortcut():
     """最初に起動したときだけ、デスクトップに「ルカスタジオ」のショートカットを作る（消したら作り直さない）"""
-    mark = DATA_DIR / "shortcut_done"
+    mark = DATA_DIR / "shortcut_v2_done"
     if os.name != "nt" or mark.exists():
         return
     pyw = Path(sys.executable).with_name("pythonw.exe")

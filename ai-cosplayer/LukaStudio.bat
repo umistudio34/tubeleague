@@ -1,5 +1,5 @@
 @echo off
-rem ルカスタジオを開く。ComfyUI を移動したら次の行の場所を書き換える。
+rem Opens LukaStudio. If you move ComfyUI, change the folder on the next line.
 set "COMFY_ROOT=D:\ComfyUI"
 
 if not exist "%COMFY_ROOT%\python_embeded\pythonw.exe" (

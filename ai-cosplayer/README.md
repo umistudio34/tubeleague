@@ -6,6 +6,7 @@
 | `prompts/` | 一括生成用のプロンプト定義（顔探し／Vol.1 バニー） |
 | `workflows/sdxl_txt2img_api.json` | ComfyUI(API形式)のSDXL生成ワークフロー |
 | `scripts/batch_generate.py` | プロンプト定義をComfyUIへ一括投入し、シード値をCSVに記録 |
+| `LukaStudio.bat` / `app/` | **画面で操作するアプリ**（生成・LoRA学習）。使い方は `app/README.md` |
 | `licenses/` | 使用モデルのライセンスのスクショ置き場 |
 
 ## 次にやること

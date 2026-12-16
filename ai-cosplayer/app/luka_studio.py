@@ -508,6 +508,15 @@ class Job:
             thread.start()
 
     def _run(self, steps):
+        try:
+            self._run_steps(steps)
+        except Exception as e:  # noqa: BLE001  コマンドを起動できなかったときも「失敗」で終わらせる
+            log.exception("%s が止まりました", self.kind)
+            with open(self.log_path, "a", encoding="utf-8", errors="replace") as f:
+                f.write(f"\n=== 失敗しました（{e}）\n")
+            self.proc.code = 1
+
+    def _run_steps(self, steps):
         with open(self.log_path, "a", encoding="utf-8", errors="replace") as log:
             for cmd, cwd in steps:
                 log.write(f"\n> {' '.join(str(c) for c in cmd)}\n")
@@ -533,9 +542,10 @@ class Job:
             self.proc.code = 0
 
     def cancel(self):
-        if self.running() and self.proc.child:
+        if self.running():
             self.proc.cancelled = True
-            self.proc.child.kill()
+            if self.proc.child:
+                self.proc.child.kill()
 
     def status(self):
         tail = ""
@@ -576,8 +586,10 @@ def find_python():
 
 
 def venv_python():
-    win = TRAINER_DIR / "venv" / "Scripts" / "python.exe"
-    return win if win.exists() else TRAINER_DIR / "venv" / "bin" / "python"
+    # venv を作る前に呼ばれても正しい場所を返す（Windows は Scripts\\python.exe）
+    if os.name == "nt":
+        return TRAINER_DIR / "venv" / "Scripts" / "python.exe"
+    return TRAINER_DIR / "venv" / "bin" / "python"
 
 
 def trainer_ready():
